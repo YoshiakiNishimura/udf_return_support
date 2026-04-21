@@ -1,0 +1,11 @@
+syntax = "proto3";
+// buf format -w
+package sample;
+
+message bytebyte {
+  optional bytes b_1 = 1;
+}
+service return_service {
+  rpc return_func(bytebyte) returns(bytebyte);
+  rpc return_func_stream(bytebyte) returns(stream bytebyte);
+}
